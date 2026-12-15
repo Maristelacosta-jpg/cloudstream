@@ -1,17 +1,38 @@
-# 🚀 CloudStream
+# 🎬 CloudStream
 
-CloudStream é uma plataforma de streaming desenvolvida com Node.js, Express e PostgreSQL. O projeto tem como objetivo fornecer uma base sólida para uma aplicação de streaming moderna, incluindo autenticação de usuários, gerenciamento de conteúdo e futuramente upload e reprodução de vídeos.
+Uma plataforma de streaming desenvolvida com Node.js, Express e PostgreSQL.
 
-## 📋 Funcionalidades atuais
+O CloudStream permite cadastro de usuários, upload de vídeos, armazenamento em banco de dados e serve como base para uma plataforma completa de streaming em nuvem.
+
+---
+
+## 🚀 Funcionalidades
+
+### ✅ Implementadas
 
 - API REST com Express
 - Integração com PostgreSQL
-- Cadastro de usuários
-- Criptografia de senhas com bcrypt
-- Estrutura organizada em rotas
+- Cadastro e consulta de usuários
+- Upload de arquivos com Multer
+- Armazenamento de vídeos em disco
+- Registro dos vídeos no banco de dados
+- Configuração com variáveis de ambiente (.env)
 - Versionamento com Git e GitHub
 
-## 🛠 Tecnologias utilizadas
+### 🔜 Em desenvolvimento
+
+- Login com JWT
+- Controle de acesso por usuário
+- Catálogo de vídeos
+- Player HTML5
+- Streaming HLS
+- Azure Blob Storage
+- Dashboard administrativo
+- Sistema de assinaturas
+
+---
+
+## 🛠 Tecnologias Utilizadas
 
 ### Backend
 
@@ -19,6 +40,7 @@ CloudStream é uma plataforma de streaming desenvolvida com Node.js, Express e P
 - Express
 - PostgreSQL
 - pg
+- Multer
 - bcrypt
 - dotenv
 
@@ -26,10 +48,12 @@ CloudStream é uma plataforma de streaming desenvolvida com Node.js, Express e P
 
 - Git
 - GitHub
-- PowerShell
 - VS Code
+- PowerShell
 
-## 📁 Estrutura do projeto
+---
+
+## 📁 Estrutura do Projeto
 
 ```text
 cloudstream/
@@ -38,20 +62,25 @@ cloudstream/
 │   ├── src/
 │   │   ├── routes/
 │   │   │   ├── userRoutes.js
-│   │   │   └── videoRoutes.js
+│   │   │   ├── videoRoutes.js
+│   │   │   └── uploadRoutes.js
 │   │   ├── db.js
 │   │   ├── server.js
 │   │   └── test-db.js
 │   │
-│   ├── .env
+│   ├── uploads/
 │   ├── package.json
-│   └── node_modules/
+│   └── .env
 │
 ├── frontend/
-│   └── index.html
+│   ├── index.html
+│   └── upload.html
 │
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
+
+---
 
 ## ⚙️ Instalação
 
@@ -73,9 +102,11 @@ Instale as dependências:
 npm install
 ```
 
-## 🔐 Configuração do ambiente
+---
 
-Crie um arquivo `.env` na pasta `backend`:
+## 🔐 Configuração
+
+Crie um arquivo `.env`:
 
 ```env
 DB_USER=postgres
@@ -85,9 +116,11 @@ DB_PASSWORD=sua_senha
 DB_PORT=5432
 ```
 
+---
+
 ## 🗄 Banco de Dados
 
-Crie o banco:
+Criar banco:
 
 ```sql
 CREATE DATABASE cloudstream;
@@ -105,9 +138,24 @@ CREATE TABLE users (
 );
 ```
 
-## ▶ Executando o projeto
+Tabela de vídeos:
 
-Iniciar o servidor:
+```sql
+CREATE TABLE videos (
+    id SERIAL PRIMARY KEY,
+    titulo VARCHAR(255) NOT NULL,
+    arquivo VARCHAR(500) NOT NULL,
+    caminho VARCHAR(500) NOT NULL,
+    tamanho BIGINT,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+---
+
+## ▶️ Executando o Projeto
+
+Iniciar servidor:
 
 ```bash
 npm start
@@ -119,32 +167,79 @@ Servidor disponível em:
 http://localhost:3000
 ```
 
-## 🧪 Testar conexão com PostgreSQL
+Resposta esperada:
 
-```bash
-node src/test-db.js
+```json
+{
+  "status": "online",
+  "projeto": "CloudStream",
+  "versao": "1.0.0"
+}
 ```
 
-Resultado esperado:
+---
+
+## 📤 Upload de Vídeos
+
+Abra:
 
 ```text
-✅ Banco conectado!
+frontend/upload.html
 ```
 
-## 🎯 Próximas funcionalidades
+Selecione um arquivo e envie.
 
-- Login com JWT
-- Cadastro completo de usuários
-- Upload de vídeos
-- Catálogo de conteúdos
-- Streaming HLS
-- Integração com Azure Storage
-- Sistema de assinatura
-- Dashboard administrativo
-- Streaming em nuvem
+Exemplo de retorno:
+
+```json
+{
+  "sucesso": true,
+  "arquivo": "1797309247503-video.mp4"
+}
+```
+
+---
+
+## 📊 APIs Disponíveis
+
+### Usuários
+
+```http
+GET /api/users
+```
+
+### Vídeos
+
+```http
+GET /api/videos
+```
+
+### Upload
+
+```http
+POST /api/upload
+```
+
+---
+
+## 🎯 Roadmap
+
+- [x] PostgreSQL
+- [x] Upload de arquivos
+- [x] GitHub
+- [x] Cadastro de usuários
+- [x] Registro de vídeos
+- [ ] Login JWT
+- [ ] Catálogo de vídeos
+- [ ] Reprodução de vídeos
+- [ ] Streaming HLS
+- [ ] Azure Storage
+- [ ] Deploy na nuvem
+
+---
 
 ## 👨‍💻 Autor
 
-Maris Costa
+**Maris Costa**
 
-Projeto desenvolvido como estudo e evolução para uma plataforma completa de streaming em nuvem.
+Projeto criado para estudos e desenvolvimento de uma plataforma moderna de streaming baseada em Node.js, PostgreSQL e tecnologias web.
