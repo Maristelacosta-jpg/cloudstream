@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>CloudStream</title>
+</head>
+<body>
+
+<h1>CloudStream 🚀</h1>
+
+<button onclick="listarUsuarios()">
+  Listar Usuários
+</button>
+
+<pre id="resultado"></pre>
+
+<script>
+async function listarUsuarios() {
+  const resposta =
+    await fetch("http://localhost:3000/api/users");
+
+  const dados = await resposta.json();
+
+  document.getElementById("resultado")
+    .textContent =
+    JSON.stringify(dados, null, 2);
+}
+</script>
+
+</body>
+</html>
