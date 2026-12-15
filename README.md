@@ -1,4 +1,12 @@
-# 🎬 CloudStream
+<p align="center">
+  *Um link potencialmente inseguro foi removido*
+</p>
+
+<h1 align="center">🎬 CloudStream</h1>
+
+<p align="center">
+  Plataforma de streaming construída com Node.js, Express e PostgreSQL.
+</p>
 
 <p align="center">
   *Um link potencialmente inseguro foi removido*
@@ -7,54 +15,46 @@
   *Um link potencialmente inseguro foi removido*
 </p>
 
-Uma plataforma de streaming construída com **Node.js**, **Express** e **PostgreSQL**, capaz de realizar upload de vídeos, gerenciamento de usuários e armazenamento de conteúdo para futura reprodução em streaming.
+---
+
+# 🚀 Sobre o Projeto
+
+O CloudStream é uma plataforma de streaming desenvolvida para estudo e evolução de tecnologias modernas de backend.
+
+O projeto implementa upload de vídeos, gerenciamento de usuários e integração com PostgreSQL, servindo como base para uma futura plataforma completa de streaming em nuvem.
 
 ---
 
-## 🚀 Objetivo
+# ✨ Funcionalidades
 
-O CloudStream nasceu com o objetivo de estudar e construir uma plataforma moderna de streaming de vídeos utilizando tecnologias web atuais.
-
-O projeto evoluirá para incluir:
-
-- Autenticação JWT
-- Catálogo de vídeos
-- Reprodução online
-- Streaming HLS
-- Armazenamento em nuvem
-- Painel administrativo
-- Sistema de assinatura
-
----
-
-## ✨ Funcionalidades
-
-### ✅ Concluído
+## ✅ Implementadas
 
 - API REST com Express
-- Integração com PostgreSQL
+- PostgreSQL integrado
 - Cadastro de usuários
-- Upload de vídeos
-- Salvamento de metadados no banco
+- Criptografia de senhas com bcrypt
+- Upload de vídeos com Multer
+- Armazenamento dos uploads
+- Registro dos vídeos no banco de dados
 - Variáveis de ambiente (.env)
-- Controle de versões com Git
-- Hospedagem do código no GitHub
+- Git e GitHub configurados
 
-### 🚧 Em Desenvolvimento
+## 🚧 Em desenvolvimento
 
-- Login de usuários
-- JWT Authentication
+- Login JWT
+- Controle de acesso
 - Catálogo de vídeos
 - Player HTML5
 - Streaming HLS
-- Azure Storage
+- Azure Blob Storage
 - Dashboard administrativo
+- Sistema de assinaturas
 
 ---
 
-## 🛠 Tecnologias
+# 🛠 Tecnologias
 
-### Backend
+## Backend
 
 - Node.js
 - Express
@@ -64,7 +64,7 @@ O projeto evoluirá para incluir:
 - multer
 - dotenv
 
-### Ferramentas
+## Ferramentas
 
 - Git
 - GitHub
@@ -73,7 +73,7 @@ O projeto evoluirá para incluir:
 
 ---
 
-## 📁 Estrutura do Projeto
+# 📁 Estrutura do Projeto
 
 ```text
 cloudstream/
@@ -81,9 +81,9 @@ cloudstream/
 ├── backend/
 │   ├── src/
 │   │   ├── routes/
+│   │   │   ├── uploadRoutes.js
 │   │   │   ├── userRoutes.js
-│   │   │   ├── videoRoutes.js
-│   │   │   └── uploadRoutes.js
+│   │   │   └── videoRoutes.js
 │   │   │
 │   │   ├── db.js
 │   │   ├── server.js
@@ -104,7 +104,7 @@ cloudstream/
 
 ---
 
-## ⚙️ Instalação
+# ⚙️ Instalação
 
 Clone o projeto:
 
@@ -112,7 +112,7 @@ Clone o projeto:
 git clone https://github.com/Maristelacosta-jpg/cloudstream.git
 ```
 
-Entre no backend:
+Acesse a pasta backend:
 
 ```bash
 cd cloudstream/backend
@@ -126,7 +126,7 @@ npm install
 
 ---
 
-## 🔐 Configuração
+# 🔐 Configuração
 
 Crie o arquivo:
 
@@ -146,7 +146,7 @@ DB_PORT=5432
 
 ---
 
-## 🗄 Banco de Dados
+# 🗄 Banco de Dados
 
 Criar banco:
 
@@ -181,9 +181,9 @@ CREATE TABLE videos (
 
 ---
 
-## ▶️ Executando o Backend
+# ▶️ Executando o Backend
 
-Iniciar servidor:
+Iniciar API:
 
 ```bash
 npm start
@@ -207,35 +207,31 @@ Resposta esperada:
 
 ---
 
-## 🌐 Executando o Frontend
+# 🌐 Executando o Frontend
 
-Abra a pasta:
+Acesse a pasta:
 
 ```text
-frontend/
+cloudstream/frontend
 ```
 
-Execute:
+Abra:
 
 ```text
 upload.html
 ```
 
-ou
+ou execute:
 
 ```bash
 start upload.html
 ```
 
-Página disponível:
-
-```text
-🎬 CloudStream Upload
-```
+A interface permitirá selecionar e enviar vídeos para a API.
 
 ---
 
-## 📤 Upload de Vídeos
+# 📤 Upload de Vídeos
 
 Fluxo atual:
 
@@ -264,21 +260,21 @@ Resposta:
 
 ---
 
-## 📡 Endpoints
+# 📡 Endpoints
 
-### Usuários
+## Usuários
 
 ```http
 GET /api/users
 ```
 
-### Vídeos
+## Vídeos
 
 ```http
 GET /api/videos
 ```
 
-### Upload
+## Upload
 
 ```http
 POST /api/upload
@@ -286,25 +282,41 @@ POST /api/upload
 
 ---
 
-## ✅ Roadmap
+# 🧪 Teste de Conexão
 
-- [x] PostgreSQL
-- [x] Integração Node.js
-- [x] Upload de arquivos
-- [x] Persistência em banco
-- [x] GitHub
-- [ ] Cadastro completo
-- [ ] Login JWT
-- [ ] Catálogo de vídeos
-- [ ] Reprodução online
-- [ ] Streaming HLS
-- [ ] Azure Blob Storage
-- [ ] Dashboard Admin
-- [ ] Deploy em produção
+Executar:
+
+```bash
+node src/test-db.js
+```
+
+Resultado esperado:
+
+```text
+✅ Banco conectado!
+```
 
 ---
 
-## 📈 Próximas Versões
+# ✅ Roadmap
+
+- [x] Express
+- [x] PostgreSQL
+- [x] GitHub
+- [x] Upload de vídeos
+- [x] Cadastro de usuários
+- [x] Registro de vídeos
+- [ ] Login JWT
+- [ ] Catálogo de vídeos
+- [ ] Reprodução de vídeos
+- [ ] Streaming HLS
+- [ ] Azure Storage
+- [ ] Dashboard Admin
+- [ ] Deploy na Nuvem
+
+---
+
+# 📈 Próximas Versões
 
 ### v1.1
 
@@ -314,26 +326,27 @@ POST /api/upload
 ### v1.2
 
 - Catálogo de vídeos
+- Listagem dinâmica
 
 ### v1.3
 
-- Player de reprodução
+- Player HTML5
 
 ### v2.0
 
 - Streaming HLS
 - Azure Cloud
-- CDN
-- Sistema de assinatura
+- CDN Global
+- Sistema de assinaturas
 
 ---
 
-## 👨‍💻 Autor
+# 👨‍💻 Autor
 
 **Maris Costa**
 
-Desenvolvendo o CloudStream para aprendizado, evolução técnica e construção de uma plataforma moderna de streaming baseada em Node.js, Express e PostgreSQL.
+Projeto desenvolvido para aprendizado, evolução técnica e construção de uma plataforma moderna de streaming baseada em Node.js, Express e PostgreSQL.
 
 ---
 
-⭐ Se este projeto for útil para você, considere deixar uma estrela no repositório.
+⭐ Se este projeto foi útil para você, deixe uma estrela no repositório.
